@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,9 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     if (window.tailwind) {
       tailwind.config = {
@@ -42,304 +39,117 @@
       --mocha: #6F4E37;
       --latte: #D7C4B5;
     }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      background-color: #2C1D16;
-      color: #F7F3EE;
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%; margin: 0; padding: 0;
+      overflow: hidden; background-color: #2C1D16; color: #F7F3EE;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       user-select: none;
     }
-
-    .bg-espresso {
-      background-color: var(--espresso);
-    }
-
-    .bg-espresso-dark {
-      background-color: var(--espresso-dark);
-    }
-
-    .bg-cream {
-      background-color: var(--cream);
-    }
-
-    .bg-cream-warm {
-      background-color: var(--cream-warm);
-    }
-
-    .text-espresso {
-      color: var(--espresso);
-    }
-
-    .text-cream {
-      color: var(--cream);
-    }
-
-    .text-mocha {
-      color: var(--mocha);
-    }
-
-    .text-latte {
-      color: var(--latte);
-    }
-
-    .font-serif {
-      font-family: "Cormorant Garamond", Georgia, serif;
-    }
-
+    .bg-espresso { background-color: var(--espresso); }
+    .bg-espresso-dark { background-color: var(--espresso-dark); }
+    .bg-cream { background-color: var(--cream); }
+    .bg-cream-warm { background-color: var(--cream-warm); }
+    .text-espresso { color: var(--espresso); }
+    .text-cream { color: var(--cream); }
+    .text-mocha { color: var(--mocha); }
+    .text-latte { color: var(--latte); }
+    .font-serif { font-family: "Cormorant Garamond", Georgia, serif; }
     .paper-grain::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.035;
-      z-index: 1;
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.035; z-index: 1;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     /* Core 7-Slide Deck Transitions */
     .slide {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      opacity: 0; visibility: hidden; pointer-events: none;
       transform: translateY(14px) scale(0.99);
       transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0.6s;
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.6s;
     }
-
     .slide.active {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
-      z-index: 20;
+      opacity: 1; visibility: visible; pointer-events: auto;
+      transform: translateY(0) scale(1); z-index: 20;
     }
 
     /* Slide 1 Entrance & Scroll Pulse */
     @keyframes riseCrisp {
-      0% {
-        opacity: 0.15;
-        filter: blur(8px);
-        transform: translateY(18px);
-      }
-
-      100% {
-        opacity: 1;
-        filter: blur(0);
-        transform: translateY(0);
-      }
+      0% { opacity: 0.15; filter: blur(8px); transform: translateY(18px); }
+      100% { opacity: 1; filter: blur(0); transform: translateY(0); }
     }
-
-    #slide-0.active .s1-anim-1 {
-      animation: riseCrisp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
-    }
-
-    #slide-0.active .s1-anim-2 {
-      animation: riseCrisp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
-    }
-
-    #slide-0.active .s1-anim-3 {
-      animation: riseCrisp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
-    }
-
+    #slide-0.active .s1-anim-1 { animation: riseCrisp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+    #slide-0.active .s1-anim-2 { animation: riseCrisp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+    #slide-0.active .s1-anim-3 { animation: riseCrisp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both; }
     @keyframes scrollBar {
-
-      0%,
-      100% {
-        transform: scaleY(0.35);
-        opacity: 0.4;
-        transform-origin: top;
-      }
-
-      50% {
-        transform: scaleY(1);
-        opacity: 1;
-        transform-origin: top;
-      }
+      0%, 100% { transform: scaleY(0.35); opacity: 0.4; transform-origin: top; }
+      50% { transform: scaleY(1); opacity: 1; transform-origin: top; }
     }
-
-    .scroll-bar-pulse {
-      animation: scrollBar 2s ease-in-out infinite;
-    }
+    .scroll-bar-pulse { animation: scrollBar 2s ease-in-out infinite; }
 
     /* Slide 2: Miraggio Bag Unpack Cards & 3D Flip */
     .bag-card-slot {
-      position: absolute;
-      left: 50%;
-      bottom: 135px;
-      width: 174px;
-      height: 206px;
-      margin-left: -87px;
-      opacity: 0;
-      transform: translate3d(0, 120px, 0) scale(0.45);
-      pointer-events: none;
+      position: absolute; left: 50%; bottom: 135px; width: 174px; height: 206px; margin-left: -87px;
+      opacity: 0; transform: translate3d(0, 120px, 0) scale(0.45); pointer-events: none;
       transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
     }
-
     @media (max-width: 768px) {
-      .bag-card-slot {
-        width: 142px;
-        height: 170px;
-        margin-left: -71px;
-        bottom: 115px;
-      }
+      .bag-card-slot { width: 142px; height: 170px; margin-left: -71px; bottom: 115px; }
     }
-
-    .bag-unpacked .bag-card-slot:nth-child(1) {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translate3d(-325px, -235px, 0) scale(1) rotate(-11deg);
-      transition-delay: 0.03s;
-    }
-
-    .bag-unpacked .bag-card-slot:nth-child(2) {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translate3d(-112px, -310px, 0) scale(1) rotate(-3.5deg);
-      transition-delay: 0.09s;
-    }
-
-    .bag-unpacked .bag-card-slot:nth-child(3) {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translate3d(112px, -310px, 0) scale(1) rotate(3.5deg);
-      transition-delay: 0.15s;
-    }
-
-    .bag-unpacked .bag-card-slot:nth-child(4) {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translate3d(325px, -235px, 0) scale(1) rotate(11deg);
-      transition-delay: 0.21s;
-    }
-
+    .bag-unpacked .bag-card-slot:nth-child(1) { opacity: 1; pointer-events: auto; transform: translate3d(-325px, -235px, 0) scale(1) rotate(-11deg); transition-delay: 0.03s; }
+    .bag-unpacked .bag-card-slot:nth-child(2) { opacity: 1; pointer-events: auto; transform: translate3d(-112px, -310px, 0) scale(1) rotate(-3.5deg); transition-delay: 0.09s; }
+    .bag-unpacked .bag-card-slot:nth-child(3) { opacity: 1; pointer-events: auto; transform: translate3d(112px, -310px, 0) scale(1) rotate(3.5deg); transition-delay: 0.15s; }
+    .bag-unpacked .bag-card-slot:nth-child(4) { opacity: 1; pointer-events: auto; transform: translate3d(325px, -235px, 0) scale(1) rotate(11deg); transition-delay: 0.21s; }
     @media (max-width: 768px) {
-      .bag-unpacked .bag-card-slot:nth-child(1) {
-        transform: translate3d(-108px, -345px, 0) scale(0.95) rotate(-6deg);
-      }
-
-      .bag-unpacked .bag-card-slot:nth-child(2) {
-        transform: translate3d(108px, -345px, 0) scale(0.95) rotate(6deg);
-      }
-
-      .bag-unpacked .bag-card-slot:nth-child(3) {
-        transform: translate3d(-108px, -165px, 0) scale(0.95) rotate(-4deg);
-      }
-
-      .bag-unpacked .bag-card-slot:nth-child(4) {
-        transform: translate3d(108px, -165px, 0) scale(0.95) rotate(4deg);
-      }
+      .bag-unpacked .bag-card-slot:nth-child(1) { transform: translate3d(-108px, -345px, 0) scale(0.95) rotate(-6deg); }
+      .bag-unpacked .bag-card-slot:nth-child(2) { transform: translate3d(108px, -345px, 0) scale(0.95) rotate(6deg); }
+      .bag-unpacked .bag-card-slot:nth-child(3) { transform: translate3d(-108px, -165px, 0) scale(0.95) rotate(-4deg); }
+      .bag-unpacked .bag-card-slot:nth-child(4) { transform: translate3d(108px, -165px, 0) scale(0.95) rotate(4deg); }
     }
-
-    .bag-card-slot:hover {
-      z-index: 45 !important;
-    }
-
-    .perspective-1000 {
-      perspective: 1100px;
-    }
-
-    .flip-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    .flip-card.is-flipped .flip-inner {
-      transform: rotateY(180deg);
-    }
-
-    .flip-front,
-    .flip-back {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 1rem;
-    }
-
-    .flip-back {
-      transform: rotateY(180deg);
-    }
-
-    #bag-header-block {
-      transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
-    }
-
-    #slide-1.is-bag-open #bag-header-block {
-      opacity: 0;
-      transform: translateY(-14px);
-      pointer-events: none;
-      visibility: hidden;
-    }
-
+    .bag-card-slot:hover { z-index: 45 !important; }
+    .perspective-1000 { perspective: 1100px; }
+    .flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1); }
+    .flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1rem; }
+    .flip-back { transform: rotateY(180deg); }
+    #bag-header-block { transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s; }
+    #slide-1.is-bag-open #bag-header-block { opacity: 0; transform: translateY(-14px); pointer-events: none; visibility: hidden; }
     @keyframes bagNudge {
-
-      0%,
-      100% {
-        transform: translateX(-50%) scale(1);
-      }
-
-      35% {
-        transform: translateX(-50%) scale(0.97) rotate(-1.2deg);
-      }
-
-      70% {
-        transform: translateX(-50%) scale(1.02) rotate(1.2deg);
-      }
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      35% { transform: translateX(-50%) scale(0.97) rotate(-1.2deg); }
+      70% { transform: translateX(-50%) scale(1.02) rotate(1.2deg); }
     }
+    .bag-bounce { animation: bagNudge 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    .bag-bounce {
-      animation: bagNudge 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Cute Swaying Charm & Hang Tags (Slide 2 Bag & Slide 5 Hanger) */
+    @keyframes cuteTagSwing {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(5deg); }
+    }
+    .cute-bag-tag {
+      transform-origin: top center;
+      animation: cuteTagSwing 2.6s ease-in-out infinite;
+    }
+    .cute-hanger-tag {
+      transform-origin: top center;
+      animation: cuteTagSwing 2.4s ease-in-out infinite;
     }
 
     /* Slide 3: Hover Popover & Receipt Paper */
     #circle-hover-popover {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateY(14px) scale(0.9);
-      transform-origin: bottom center;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translateY(14px) scale(0.9); transform-origin: bottom center;
       transition: opacity 0.3s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s;
     }
-
-    #circle-hover-popover.is-visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0) scale(1);
-    }
-
+    #circle-hover-popover.is-visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
     .receipt-paper {
       background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%);
       box-shadow: 0 22px 45px -12px rgba(44, 29, 22, 0.16);
       position: relative;
     }
-
     .receipt-paper::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -8px;
-      height: 8px;
+      content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px;
       background: linear-gradient(-45deg, transparent 50%, #FAF7F2 50%), linear-gradient(45deg, transparent 50%, #FAF7F2 50%);
       background-size: 14px 14px;
     }
@@ -347,43 +157,30 @@
     /* Slide 4: Retro Rangefinder Camera */
     .camera-chassis {
       background: linear-gradient(175deg, #F0EFEA 0%, #D6D3CC 48%, #B7B3AA 100%);
-      box-shadow: 0 28px 60px -15px rgba(44, 29, 22, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.95);
+      box-shadow: 0 28px 60px -15px rgba(44, 29, 22, 0.32), inset 0 2px 3px rgba(255,255,255,0.95);
     }
-
     .leather-grip {
       background-color: #2C1D16;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 0);
       background-size: 4px 4px;
     }
 
     /* Slide 5: Hanging Garment Rack */
     @keyframes gentleSway {
-
-      0%,
-      100% {
-        transform: rotate(var(--hang-angle, 0deg));
-      }
-
-      50% {
-        transform: rotate(calc(var(--hang-angle, 0deg) + 1.2deg));
-      }
+      0%, 100% { transform: rotate(var(--hang-angle, 0deg)); }
+      50% { transform: rotate(calc(var(--hang-angle, 0deg) + 1.2deg)); }
     }
-
     .hanging-tag-wrap {
       transform-origin: top center;
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
     }
-
-    #garment-rack-stage.is-fanned .hanging-tag-wrap {
-      animation: gentleSway 4s ease-in-out infinite;
-    }
+    #garment-rack-stage.is-fanned .hanging-tag-wrap { animation: gentleSway 4s ease-in-out infinite; }
 
     /* Slide 6: 3D Circular Photobooth Carousel */
     .photobooth-stage {
       perspective: 1400px;
       transform-style: preserve-3d;
     }
-
     .photobooth-ring {
       position: relative;
       width: 210px;
@@ -391,14 +188,9 @@
       transform-style: preserve-3d;
       transition: transform 0.12s linear;
     }
-
     @media (max-width: 640px) {
-      .photobooth-ring {
-        width: 170px;
-        height: 245px;
-      }
+      .photobooth-ring { width: 170px; height: 245px; }
     }
-
     .photobooth-panel {
       position: absolute;
       inset: 0;
@@ -406,51 +198,37 @@
       transform-style: preserve-3d;
       transition: box-shadow 0.35s ease, border-color 0.35s ease;
     }
-
     .photobooth-panel-inner {
-      width: 100%;
-      height: 100%;
+      width: 100%; height: 100%;
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     .photobooth-panel:hover .photobooth-panel-inner {
       transform: translateZ(26px) scale(1.06);
     }
 
     /* Lightbox Modal */
     #lightbox-modal {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+      opacity: 0; visibility: hidden; pointer-events: none;
       transition: opacity 0.35s ease, visibility 0.35s;
     }
-
-    #lightbox-modal.is-open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
+    #lightbox-modal.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
   </style>
 </head>
-
 <body class="font-sans antialiased selection:bg-latte selection:text-espresso">
 
   <!-- =========================================================
        SLIDE 1 / 7: EDITORIAL COVER ("Hi, I’m Vanshita")
   ========================================================== -->
-  <section id="slide-0"
-    class="slide active paper-grain bg-espresso text-cream flex flex-col items-center justify-center px-6 text-center overflow-hidden">
+  <section id="slide-0" class="slide active paper-grain bg-espresso text-cream flex flex-col items-center justify-center px-6 text-center overflow-hidden">
     <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
       <div class="w-[540px] sm:w-[780px] h-[540px] sm:h-[780px] rounded-full bg-mocha/30 blur-[120px]"></div>
     </div>
 
     <div id="s1-parallax-wrap" class="relative z-10 max-w-4xl mx-auto transition-transform duration-300 ease-out">
-      <span
-        class="s1-anim-1 inline-block text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.28em] text-latte/90 mb-4">
+      <span class="s1-anim-1 inline-block text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.28em] text-latte/90 mb-4">
         CREATIVE DIRECTION &amp; CONTENT STRATEGY
       </span>
-      <h1
-        class="s1-anim-2 font-extrabold tracking-[-0.04em] leading-[0.94] text-[14vw] sm:text-[10.5vw] lg:text-[9rem] text-white">
+      <h1 class="s1-anim-2 font-extrabold tracking-[-0.04em] leading-[0.94] text-[14vw] sm:text-[10.5vw] lg:text-[9rem] text-white">
         Hi, I’m Vanshita
       </h1>
       <p class="s1-anim-3 mt-5 font-serif italic text-xl sm:text-3xl text-latte">
@@ -469,8 +247,7 @@
   <!-- =========================================================
        SLIDE 2 / 7: "HERE'S WHAT'S IN MY BAG" (MIRAGGIO COGNAC HOBO BAG)
   ========================================================== -->
-  <section id="slide-1"
-    class="slide paper-grain bg-cream text-espresso flex flex-col items-center justify-between pt-14 sm:pt-16 pb-0 px-4 overflow-hidden">
+  <section id="slide-1" class="slide paper-grain bg-cream text-espresso flex flex-col items-center justify-between pt-14 sm:pt-16 pb-0 px-4 overflow-hidden">
     <div id="bag-header-block" class="relative z-20 text-center max-w-xl mx-auto">
       <span class="font-serif italic text-2xl sm:text-4xl text-mocha block -mb-1">Here’s</span>
       <h2 class="font-extrabold tracking-[-0.04em] text-4xl sm:text-6xl text-espresso leading-none">
@@ -485,19 +262,15 @@
         <div class="bag-card-slot perspective-1000">
           <div class="flip-card w-full h-full cursor-pointer" role="button" tabindex="0">
             <div class="flip-inner">
-              <div
-                class="flip-front bg-espresso text-white p-4 flex flex-col justify-between shadow-2xl border border-latte/25">
-                <div class="flex justify-between text-[9px] uppercase tracking-[0.2em] text-latte"><span>01 /
-                    Strategy</span><span>Flip &#8635;</span></div>
+              <div class="flip-front bg-espresso text-white p-4 flex flex-col justify-between shadow-2xl border border-latte/25">
+                <div class="flex justify-between text-[9px] uppercase tracking-[0.2em] text-latte"><span>01 / Strategy</span><span>Flip &#8635;</span></div>
                 <div>
                   <h3 class="font-serif italic text-xl sm:text-2xl font-bold leading-tight">Content Strategy</h3>
-                  <p class="mt-1 text-[10.5px] text-latte/85 leading-snug">Brand positioning, pillars &amp; 30-day
-                    growth roadmaps.</p>
+                  <p class="mt-1 text-[10.5px] text-latte/85 leading-snug">Brand positioning, pillars &amp; 30-day growth roadmaps.</p>
                 </div>
                 <span class="text-[9px] font-bold uppercase tracking-widest text-latte">Tap for deliverables</span>
               </div>
-              <div
-                class="flip-back bg-white text-espresso p-4 flex flex-col justify-between shadow-2xl border border-espresso/15">
+              <div class="flip-back bg-white text-espresso p-4 flex flex-col justify-between shadow-2xl border border-espresso/15">
                 <span class="text-[9px] font-extrabold uppercase tracking-[0.2em] text-mocha">Deliverables</span>
                 <ul class="text-[10.5px] space-y-1 font-medium">
                   <li>&bull; Brand &amp; Bio Audit</li>
@@ -514,19 +287,15 @@
         <div class="bag-card-slot perspective-1000">
           <div class="flip-card w-full h-full cursor-pointer" role="button" tabindex="0">
             <div class="flip-inner">
-              <div
-                class="flip-front bg-espresso text-white p-4 flex flex-col justify-between shadow-2xl border border-latte/25">
-                <div class="flex justify-between text-[9px] uppercase tracking-[0.2em] text-latte"><span>02 /
-                    Motion</span><span>Flip &#8635;</span></div>
+              <div class="flip-front bg-espresso text-white p-4 flex flex-col justify-between shadow-2xl border border-latte/25">
+                <div class="flex justify-between text-[9px] uppercase tracking-[0.2em] text-latte"><span>02 / Motion</span><span>Flip &#8635;</span></div>
                 <div>
                   <h3 class="font-serif italic text-xl sm:text-2xl font-bold leading-tight">Short-Form Reels</h3>
-                  <p class="mt-1 text-[10.5px] text-latte/85 leading-snug">Scroll-stopping 9:16 product drops &amp;
-                    beat-synced edits.</p>
+                  <p class="mt-1 text-[10.5px] text-latte/85 leading-snug">Scroll-stopping 9:16 product drops &amp; beat-synced edits.</p>
                 </div>
                 <span class="text-[9px] font-bold uppercase tracking-widest text-latte">Tap for deliverables</span>
               </div>
-              <div
-                class="flip-back bg-white text-espresso p-4 flex flex-col justify-between shadow-2xl border border-espresso/15">
+              <div class="flip-back bg-white text-espresso p-4 flex flex-col justify-between shadow-2xl border border-espresso/15">
                 <span class="text-[9px] font-extrabold uppercase tracking-[0.2em] text-mocha">Deliverables</span>
                 <ul class="text-[10.5px] space-y-1 font-medium">
                   <li>&bull; Hook Scripting &amp; Cutdowns</li>
@@ -543,20 +312,15 @@
         <div class="bag-card-slot perspective-1000">
           <div class="flip-card w-full h-full cursor-pointer" role="button" tabindex="0">
             <div class="flip-inner">
-              <div
-                class="flip-front bg-espresso text-white p-4 flex flex-col justify-between shadow-2xl border border-latte/25">
-                <div class="flex justify-between text-[9px] uppercase tracking-[0.2em] text-latte"><span>03 /
-                    Visuals</span><span>Flip &#8635;</span></div>
+              <div class="flip-front bg-espresso text-white p-4 flex flex-col justify-between shadow-2xl border border-latte/25">
+                <div class="flex justify-between text-[9px] uppercase tracking-[0.2em] text-latte"><span>03 / Visuals</span><span>Flip &#8635;</span></div>
                 <div>
-                  <h3 class="font-serif italic text-xl sm:text-2xl font-bold leading-tight">Grid &amp; Visual Curation
-                  </h3>
-                  <p class="mt-1 text-[10.5px] text-latte/85 leading-snug">Cohesive 3-post rhythm, carousels &amp; AI
-                    studio visuals.</p>
+                  <h3 class="font-serif italic text-xl sm:text-2xl font-bold leading-tight">Grid &amp; Visual Curation</h3>
+                  <p class="mt-1 text-[10.5px] text-latte/85 leading-snug">Cohesive 3-post rhythm, carousels &amp; AI studio visuals.</p>
                 </div>
                 <span class="text-[9px] font-bold uppercase tracking-widest text-latte">Tap for deliverables</span>
               </div>
-              <div
-                class="flip-back bg-white text-espresso p-4 flex flex-col justify-between shadow-2xl border border-espresso/15">
+              <div class="flip-back bg-white text-espresso p-4 flex flex-col justify-between shadow-2xl border border-espresso/15">
                 <span class="text-[9px] font-extrabold uppercase tracking-[0.2em] text-mocha">Deliverables</span>
                 <ul class="text-[10.5px] space-y-1 font-medium">
                   <li>&bull; 3-Post Grid Sequencing</li>
@@ -573,19 +337,15 @@
         <div class="bag-card-slot perspective-1000">
           <div class="flip-card w-full h-full cursor-pointer" role="button" tabindex="0">
             <div class="flip-inner">
-              <div
-                class="flip-front bg-espresso text-white p-4 flex flex-col justify-between shadow-2xl border border-latte/25">
-                <div class="flex justify-between text-[9px] uppercase tracking-[0.2em] text-latte"><span>04 /
-                    Growth</span><span>Flip &#8635;</span></div>
+              <div class="flip-front bg-espresso text-white p-4 flex flex-col justify-between shadow-2xl border border-latte/25">
+                <div class="flex justify-between text-[9px] uppercase tracking-[0.2em] text-latte"><span>04 / Growth</span><span>Flip &#8635;</span></div>
                 <div>
                   <h3 class="font-serif italic text-xl sm:text-2xl font-bold leading-tight">Growth &amp; Analytics</h3>
-                  <p class="mt-1 text-[10.5px] text-latte/85 leading-snug">Monthly retention audits, conversion tracking
-                    &amp; scaling.</p>
+                  <p class="mt-1 text-[10.5px] text-latte/85 leading-snug">Monthly retention audits, conversion tracking &amp; scaling.</p>
                 </div>
                 <span class="text-[9px] font-bold uppercase tracking-widest text-latte">Tap for deliverables</span>
               </div>
-              <div
-                class="flip-back bg-white text-espresso p-4 flex flex-col justify-between shadow-2xl border border-espresso/15">
+              <div class="flip-back bg-white text-espresso p-4 flex flex-col justify-between shadow-2xl border border-espresso/15">
                 <span class="text-[9px] font-extrabold uppercase tracking-[0.2em] text-mocha">Deliverables</span>
                 <ul class="text-[10.5px] space-y-1 font-medium">
                   <li>&bull; Monthly Analytics Audits</li>
@@ -601,29 +361,34 @@
       </div>
 
       <!-- Back Strap & Interior Canvas (z-10) + Front Scooped Cognac Body Canvas (z-30) -->
-      <canvas id="bag-back-canvas"
-        class="pointer-events-none absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 w-[310px] sm:w-[400px] h-[350px] sm:h-[440px] z-10"></canvas>
-      <canvas id="bag-front-canvas"
-        class="pointer-events-none absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 w-[310px] sm:w-[400px] h-[350px] sm:h-[440px] z-30"></canvas>
+      <canvas id="bag-back-canvas" class="pointer-events-none absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 w-[310px] sm:w-[400px] h-[350px] sm:h-[440px] z-10"></canvas>
+      <canvas id="bag-front-canvas" class="pointer-events-none absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 w-[310px] sm:w-[400px] h-[350px] sm:h-[440px] z-30"></canvas>
+
+      <!-- Cute Hanging Leather Luggage Tag Starting Directly from the Right Golden Clip -->
+      <div id="bag-cute-tag" class="pointer-events-none absolute bottom-[225px] sm:bottom-[284px] left-1/2 ml-[71px] sm:ml-[93px] z-30 flex flex-col items-center cute-bag-tag">
+        <span class="w-2.5 h-2.5 rounded-full border-[1.8px] border-[#C9A258] bg-cream shadow-sm"></span>
+        <div class="w-[1.5px] h-4 bg-[#C9A258] -mt-0.5"></div>
+        <div class="relative px-2.5 py-2 rounded-xl bg-cream text-espresso border-[1.5px] border-[#C9A258] shadow-lg flex flex-col items-center text-center min-w-[66px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C9A258] mb-1"></span>
+          <span id="bag-tag-label" class="text-[8px] font-extrabold uppercase tracking-[0.16em] text-espresso leading-tight">TAP ME<br /><span class="text-mocha">&#10022; OPEN</span></span>
+        </div>
+      </div>
 
       <!-- Clean Invisible Bag Click Trigger (No Button Pill) -->
-      <button id="hobo-bag-trigger" type="button" aria-label="Tap bag to unpack or pack services"
-        class="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 w-[300px] sm:w-[390px] h-[350px] sm:h-[440px] z-40 cursor-pointer bg-transparent border-0 focus:outline-none"></button>
+      <button id="hobo-bag-trigger" type="button" aria-label="Tap bag to unpack or pack services" class="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 w-[300px] sm:w-[390px] h-[350px] sm:h-[440px] z-40 cursor-pointer bg-transparent border-0 focus:outline-none"></button>
     </div>
   </section>
 
   <!-- =========================================================
        SLIDE 3 / 7: "MY CREATIVE BREW" (4 HOVER GRIDS + PHONE REEL + 15-DAY CALENDAR)
   ========================================================== -->
-  <section id="slide-2"
-    class="slide paper-grain bg-cream text-espresso flex flex-col items-center justify-center px-4 sm:px-8 py-10 overflow-hidden">
+  <section id="slide-2" class="slide paper-grain bg-cream text-espresso flex flex-col items-center justify-center px-4 sm:px-8 py-10 overflow-hidden">
     <div class="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
       <!-- Left Column: 4 Circular Curated Grid Thumbnails with Hover Pop-Up -->
       <div class="lg:col-span-4 text-center lg:text-left flex flex-col items-center lg:items-start">
-        <span class="text-[9.5px] font-extrabold uppercase tracking-[0.26em] text-mocha block mb-1">Curated Feeds &bull;
-          Reels &bull; Strategy</span>
+        <span class="text-[9.5px] font-extrabold uppercase tracking-[0.26em] text-mocha block mb-1">Curated Feeds &bull; Reels &bull; Strategy</span>
         <h2 class="font-extrabold tracking-[-0.04em] text-4xl sm:text-5xl text-espresso leading-[0.95]">
-          My Creative<br /><span class="font-serif italic font-normal text-mocha">Canvas</span>
+          My Creative<br /><span class="font-serif italic font-normal text-mocha">Brew</span>
         </h2>
         <p class="mt-2 text-xs text-espresso/80 max-w-xs">
           Hover any circle to preview the curated grid—or tap to inspect full-screen.
@@ -631,92 +396,67 @@
 
         <div class="relative mt-5">
           <!-- Floating Pop-Up Grid Preview Card -->
-          <div id="circle-hover-popover"
-            class="absolute bottom-full left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 mb-3 w-56 rounded-2xl bg-white p-2.5 shadow-2xl border border-espresso/15 z-40 text-left">
+          <div id="circle-hover-popover" class="absolute bottom-full left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 mb-3 w-56 rounded-2xl bg-white p-2.5 shadow-2xl border border-espresso/15 z-40 text-left">
             <div class="flex justify-between text-[8.5px] font-extrabold uppercase tracking-wider text-mocha mb-1">
               <span id="popover-grid-handle">@rahiiyya.abayas</span>
               <span id="popover-grid-badge">Grid 01</span>
             </div>
-            <div id="popover-grid-box"
-              class="w-full h-32 rounded-xl overflow-hidden bg-cream-warm border border-espresso/10"></div>
-            <p id="popover-grid-title" class="mt-1.5 font-serif italic font-bold text-xs text-espresso truncate">1.
-              Luxury Fashion Grid</p>
+            <div id="popover-grid-box" class="w-full h-32 rounded-xl overflow-hidden bg-cream-warm border border-espresso/10"></div>
+            <p id="popover-grid-title" class="mt-1.5 font-serif italic font-bold text-xs text-espresso truncate">1. Luxury Fashion Grid</p>
           </div>
 
           <div class="flex items-center gap-2.5">
-            <button type="button" data-circle-idx="0"
-              class="s3-circle-btn relative w-14 h-14 sm:w-16 sm:h-16 rounded-full p-1 bg-white border-2 border-espresso/20 hover:border-espresso shadow-md hover:-translate-y-1 transition-all cursor-pointer overflow-hidden">
-              <div
-                class="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-[#EBD9D8] to-[#C8A8A5] flex items-center justify-center text-espresso">
+            <button type="button" data-circle-idx="0" class="s3-circle-btn relative w-14 h-14 sm:w-16 sm:h-16 rounded-full p-1 bg-white border-2 border-espresso/20 hover:border-espresso shadow-md hover:-translate-y-1 transition-all cursor-pointer overflow-hidden">
+              <div class="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-[#EBD9D8] to-[#C8A8A5] flex items-center justify-center text-espresso">
                 <span class="font-serif italic font-bold text-sm leading-none">01</span>
-                <img src="slide3-grid-1.jpg" alt="Grid 01" class="absolute inset-0 w-full h-full object-cover"
-                  onerror="this.style.display='none'" />
+                <img src="slide3-grid-1.jpg" alt="Grid 01" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
               </div>
             </button>
-            <button type="button" data-circle-idx="1"
-              class="s3-circle-btn relative w-14 h-14 sm:w-16 sm:h-16 rounded-full p-1 bg-white border-2 border-espresso/20 hover:border-espresso shadow-md hover:-translate-y-1 transition-all cursor-pointer overflow-hidden">
-              <div
-                class="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-[#D7C4B5] to-[#8C6D56] flex items-center justify-center text-white">
+            <button type="button" data-circle-idx="1" class="s3-circle-btn relative w-14 h-14 sm:w-16 sm:h-16 rounded-full p-1 bg-white border-2 border-espresso/20 hover:border-espresso shadow-md hover:-translate-y-1 transition-all cursor-pointer overflow-hidden">
+              <div class="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-[#D7C4B5] to-[#8C6D56] flex items-center justify-center text-white">
                 <span class="font-serif italic font-bold text-sm leading-none">02</span>
-                <img src="slide3-grid-2.jpg" alt="Grid 02" class="absolute inset-0 w-full h-full object-cover"
-                  onerror="this.style.display='none'" />
+                <img src="slide3-grid-2.jpg" alt="Grid 02" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
               </div>
             </button>
-            <button type="button" data-circle-idx="2"
-              class="s3-circle-btn relative w-14 h-14 sm:w-16 sm:h-16 rounded-full p-1 bg-white border-2 border-espresso/20 hover:border-espresso shadow-md hover:-translate-y-1 transition-all cursor-pointer overflow-hidden">
-              <div
-                class="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-[#2C1D16] to-[#6F4E37] flex items-center justify-center text-white">
+            <button type="button" data-circle-idx="2" class="s3-circle-btn relative w-14 h-14 sm:w-16 sm:h-16 rounded-full p-1 bg-white border-2 border-espresso/20 hover:border-espresso shadow-md hover:-translate-y-1 transition-all cursor-pointer overflow-hidden">
+              <div class="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-[#2C1D16] to-[#6F4E37] flex items-center justify-center text-white">
                 <span class="font-serif italic font-bold text-sm leading-none text-[#E3C687]">03</span>
-                <img src="slide3-grid-3.jpg" alt="Grid 03" class="absolute inset-0 w-full h-full object-cover"
-                  onerror="this.style.display='none'" />
+                <img src="slide3-grid-3.jpg" alt="Grid 03" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
               </div>
             </button>
-            <button type="button" data-circle-idx="3"
-              class="s3-circle-btn relative w-14 h-14 sm:w-16 sm:h-16 rounded-full p-1 bg-white border-2 border-espresso/20 hover:border-espresso shadow-md hover:-translate-y-1 transition-all cursor-pointer overflow-hidden">
-              <div
-                class="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-[#D8DEE9] to-[#8B9BB2] flex items-center justify-center text-espresso">
+            <button type="button" data-circle-idx="3" class="s3-circle-btn relative w-14 h-14 sm:w-16 sm:h-16 rounded-full p-1 bg-white border-2 border-espresso/20 hover:border-espresso shadow-md hover:-translate-y-1 transition-all cursor-pointer overflow-hidden">
+              <div class="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-[#D8DEE9] to-[#8B9BB2] flex items-center justify-center text-espresso">
                 <span class="font-serif italic font-bold text-sm leading-none">04</span>
-                <img src="slide3-grid-4.jpg" alt="Grid 04" class="absolute inset-0 w-full h-full object-cover"
-                  onerror="this.style.display='none'" />
+                <img src="slide3-grid-4.jpg" alt="Grid 04" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
               </div>
             </button>
           </div>
-          <span class="mt-2 block text-[9.5px] font-bold uppercase tracking-[0.18em] text-mocha">Hover to peek &bull;
-            Tap to expand</span>
+          <span class="mt-2 block text-[9.5px] font-bold uppercase tracking-[0.18em] text-mocha">Hover to peek &bull; Tap to expand</span>
         </div>
       </div>
 
       <!-- Center Column: 9:16 iPhone Mockup with Tap-to-Play / Tap-to-Pause Storytime Reel -->
       <div class="lg:col-span-4 flex flex-col items-center justify-center">
-        <div id="s3-phone-frame" role="button" tabindex="0" aria-label="Tap phone to play or pause Storytime Reel"
-          class="relative w-[220px] sm:w-[244px] h-[415px] sm:h-[455px] rounded-[2.5rem] bg-[#1C1410] p-2.5 shadow-2xl border-[3px] border-espresso-mid cursor-pointer group">
+        <div id="s3-phone-frame" role="button" tabindex="0" aria-label="Tap phone to play or pause Storytime Reel" class="relative w-[220px] sm:w-[244px] h-[415px] sm:h-[455px] rounded-[2.5rem] bg-[#1C1410] p-2.5 shadow-2xl border-[3px] border-espresso-mid cursor-pointer group">
           <div class="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-4 rounded-full bg-black z-30"></div>
           <div class="relative w-full h-full rounded-[2rem] overflow-hidden bg-[#231712]">
-            <video id="s3-bts-video" src="storytime-bts.mp4" playsinline loop preload="metadata"
-              class="absolute inset-0 w-full h-full object-cover z-10"></video>
+            <video id="s3-bts-video" src="storytime-bts.mp4" playsinline loop preload="metadata" class="absolute inset-0 w-full h-full object-cover z-10"></video>
             <canvas id="s3-reel-canvas" class="hidden absolute inset-0 w-full h-full object-cover z-10"></canvas>
 
             <!-- Strictly Paused Editorial Cover Until Tapped -->
-            <div id="s3-phone-cover"
-              class="absolute inset-0 z-20 bg-gradient-to-b from-[#2C1D16]/95 via-[#231712]/90 to-[#180F0B]/95 p-5 flex flex-col items-center justify-between text-center text-white transition-opacity duration-300">
-              <span
-                class="mt-6 px-2.5 py-0.5 rounded-full bg-white/10 border border-latte/25 text-[8px] font-extrabold uppercase tracking-[0.22em] text-latte">BTS
-                &bull; 9:16 REEL</span>
+            <div id="s3-phone-cover" class="absolute inset-0 z-20 bg-gradient-to-b from-[#2C1D16]/95 via-[#231712]/90 to-[#180F0B]/95 p-5 flex flex-col items-center justify-between text-center text-white transition-opacity duration-300">
+              <span class="mt-6 px-2.5 py-0.5 rounded-full bg-white/10 border border-latte/25 text-[8px] font-extrabold uppercase tracking-[0.22em] text-latte">BTS &bull; 9:16 REEL</span>
               <div class="my-auto">
                 <span class="font-serif italic text-2xl sm:text-3xl text-latte block">Storytime:</span>
-                <h3 class="mt-1 font-serif font-bold text-lg sm:text-xl text-white leading-snug">How I Released My First
-                  Collection</h3>
-                <div
-                  class="mt-4 w-12 h-12 mx-auto rounded-full bg-cream text-espresso flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                <h3 class="mt-1 font-serif font-bold text-lg sm:text-xl text-white leading-snug">How I Released My First Collection</h3>
+                <div class="mt-4 w-12 h-12 mx-auto rounded-full bg-cream text-espresso flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
                   <span class="text-sm ml-0.5">&#9654;</span>
                 </div>
               </div>
-              <span class="mb-1 px-3 py-1 rounded-full bg-white/15 text-[8.5px] font-bold uppercase tracking-widest">Tap
-                Phone to Play</span>
+              <span class="mb-1 px-3 py-1 rounded-full bg-white/15 text-[8.5px] font-bold uppercase tracking-widest">Tap Phone to Play</span>
             </div>
 
-            <div id="s3-playing-pill"
-              class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 px-3 py-1 rounded-full bg-black/75 text-white text-[8.5px] font-bold uppercase tracking-wider border border-white/20 whitespace-nowrap">
+            <div id="s3-playing-pill" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 px-3 py-1 rounded-full bg-black/75 text-white text-[8.5px] font-bold uppercase tracking-wider border border-white/20 whitespace-nowrap">
               Playing &bull; Tap to Pause &#10074;&#10074;
             </div>
           </div>
@@ -727,44 +467,32 @@
       <div class="lg:col-span-4 flex justify-center">
         <div class="receipt-paper w-full max-w-[325px] rounded-t-2xl p-5 text-espresso border border-espresso/10">
           <div class="text-center pb-2.5 border-b border-dashed border-espresso/25">
-            <span class="text-[8.5px] font-extrabold uppercase tracking-[0.25em] text-mocha block">VANSHITA STUDIO
-              &bull; RECEIPT</span>
+            <span class="text-[8.5px] font-extrabold uppercase tracking-[0.25em] text-mocha block">VANSHITA STUDIO &bull; RECEIPT</span>
             <h3 class="font-serif italic text-2xl font-bold text-espresso">15-Day Content Calendar</h3>
           </div>
           <div class="mt-3 space-y-1.5 text-left">
-            <button type="button"
-              class="cal-row is-active w-full text-left rounded-xl p-2 bg-espresso text-white transition-all cursor-pointer">
-              <div class="flex justify-between text-[9.5px] font-extrabold"><span>DAY 01–03 &bull; HOOK REEL</span><span
-                  class="text-latte">REACH</span></div>
+            <button type="button" class="cal-row is-active w-full text-left rounded-xl p-2 bg-espresso text-white transition-all cursor-pointer">
+              <div class="flex justify-between text-[9.5px] font-extrabold"><span>DAY 01–03 &bull; HOOK REEL</span><span class="text-latte">REACH</span></div>
               <p class="mt-0.5 text-[9.5px] text-latte/90">Founder Storytime Reel + aesthetic 3-tile grid anchor.</p>
             </button>
-            <button type="button"
-              class="cal-row w-full text-left rounded-xl p-2 hover:bg-espresso/5 border border-espresso/10 transition-all cursor-pointer">
-              <div class="flex justify-between text-[9.5px] font-extrabold"><span>DAY 04–06 &bull; CAROUSEL</span><span
-                  class="text-mocha">SAVES</span></div>
+            <button type="button" class="cal-row w-full text-left rounded-xl p-2 hover:bg-espresso/5 border border-espresso/10 transition-all cursor-pointer">
+              <div class="flex justify-between text-[9.5px] font-extrabold"><span>DAY 04–06 &bull; CAROUSEL</span><span class="text-mocha">SAVES</span></div>
               <p class="mt-0.5 text-[9.5px] opacity-80">High-save educational breakdown &amp; styling guide.</p>
             </button>
-            <button type="button"
-              class="cal-row w-full text-left rounded-xl p-2 hover:bg-espresso/5 border border-espresso/10 transition-all cursor-pointer">
-              <div class="flex justify-between text-[9.5px] font-extrabold"><span>DAY 07–09 &bull; BTS STORY</span><span
-                  class="text-mocha">TRUST</span></div>
+            <button type="button" class="cal-row w-full text-left rounded-xl p-2 hover:bg-espresso/5 border border-espresso/10 transition-all cursor-pointer">
+              <div class="flex justify-between text-[9.5px] font-extrabold"><span>DAY 07–09 &bull; BTS STORY</span><span class="text-mocha">TRUST</span></div>
               <p class="mt-0.5 text-[9.5px] opacity-80">Behind-the-scenes studio sequence &amp; interactive polls.</p>
             </button>
-            <button type="button"
-              class="cal-row w-full text-left rounded-xl p-2 hover:bg-espresso/5 border border-espresso/10 transition-all cursor-pointer">
-              <div class="flex justify-between text-[9.5px] font-extrabold"><span>DAY 10–12 &bull; GRID
-                  ANCHOR</span><span class="text-mocha">BRAND</span></div>
+            <button type="button" class="cal-row w-full text-left rounded-xl p-2 hover:bg-espresso/5 border border-espresso/10 transition-all cursor-pointer">
+              <div class="flex justify-between text-[9.5px] font-extrabold"><span>DAY 10–12 &bull; GRID ANCHOR</span><span class="text-mocha">BRAND</span></div>
               <p class="mt-0.5 text-[9.5px] opacity-80">Editorial lookbook spread &amp; customer social proof.</p>
             </button>
-            <button type="button"
-              class="cal-row w-full text-left rounded-xl p-2 hover:bg-espresso/5 border border-espresso/10 transition-all cursor-pointer">
-              <div class="flex justify-between text-[9.5px] font-extrabold"><span>DAY 13–15 &bull; CONVERSION
-                  CTA</span><span class="text-mocha">SALES</span></div>
+            <button type="button" class="cal-row w-full text-left rounded-xl p-2 hover:bg-espresso/5 border border-espresso/10 transition-all cursor-pointer">
+              <div class="flex justify-between text-[9.5px] font-extrabold"><span>DAY 13–15 &bull; CONVERSION CTA</span><span class="text-mocha">SALES</span></div>
               <p class="mt-0.5 text-[9.5px] opacity-80">Collection drop Reel &amp; direct DM keyword funnel.</p>
             </button>
           </div>
-          <div
-            class="mt-3 pt-2 border-t border-dashed border-espresso/25 flex justify-between text-[9px] font-extrabold uppercase text-mocha">
+          <div class="mt-3 pt-2 border-t border-dashed border-espresso/25 flex justify-between text-[9px] font-extrabold uppercase text-mocha">
             <span>TOTAL SPRINT</span><span class="text-espresso">15 STRATEGIC TOUCHPOINTS</span>
           </div>
         </div>
@@ -775,8 +503,7 @@
   <!-- =========================================================
        SLIDE 4 / 7: MY TOOLKIT & LENS ("SHOT ON STRATEGY • 35MM")
   ========================================================== -->
-  <section id="slide-3"
-    class="slide paper-grain bg-cream text-espresso flex flex-col items-center justify-center px-4 sm:px-8 py-10 overflow-hidden">
+  <section id="slide-3" class="slide paper-grain bg-cream text-espresso flex flex-col items-center justify-center px-4 sm:px-8 py-10 overflow-hidden">
     <div class="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
       <h2 class="font-extrabold tracking-[-0.04em] text-3xl sm:text-5xl text-espresso leading-none">
         My Toolkit &amp; Lens
@@ -788,8 +515,7 @@
       <!-- Retro Silver & Espresso Leather Rangefinder Camera -->
       <div class="camera-chassis mt-5 w-full max-w-[610px] rounded-[2.2rem] p-3.5 sm:p-5 border border-espresso/20">
         <!-- Top Metallic Plate -->
-        <div
-          class="flex items-center justify-between px-3 pb-2.5 border-b border-espresso/15 text-[9px] font-extrabold uppercase tracking-[0.22em] text-espresso/75">
+        <div class="flex items-center justify-between px-3 pb-2.5 border-b border-espresso/15 text-[9px] font-extrabold uppercase tracking-[0.22em] text-espresso/75">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
             <span>SHOT ON STRATEGY &bull; 35MM</span>
@@ -800,8 +526,7 @@
         <!-- Espresso Leather Body + Rear LCD Viewfinder -->
         <div class="leather-grip mt-3 rounded-[1.6rem] p-3.5 sm:p-4 grid grid-cols-12 gap-3.5 items-center text-white">
           <!-- Left 8 Cols: Interactive Rear LCD Viewfinder -->
-          <div
-            class="col-span-12 sm:col-span-8 rounded-2xl bg-[#191310] p-3.5 border-[3px] border-[#5B4539] text-left shadow-inner">
+          <div class="col-span-12 sm:col-span-8 rounded-2xl bg-[#191310] p-3.5 border-[3px] border-[#5B4539] text-left shadow-inner">
             <div class="flex items-center justify-between text-[8.5px] font-mono text-latte/80 mb-2">
               <span>[ LCD VIEWFINDER &bull; ACTIVE ]</span>
               <span id="cam-lcd-index">01 / 06</span>
@@ -809,28 +534,22 @@
 
             <!-- 6 Clickable Tool & Skill Pills -->
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-              <button type="button" data-cam-idx="0"
-                class="cam-pill-btn is-selected rounded-xl px-2.5 py-2 bg-latte text-espresso text-[10.5px] font-extrabold text-center shadow cursor-pointer transition-all">
+              <button type="button" data-cam-idx="0" class="cam-pill-btn is-selected rounded-xl px-2.5 py-2 bg-latte text-espresso text-[10.5px] font-extrabold text-center shadow cursor-pointer transition-all">
                 CapCut Pro
               </button>
-              <button type="button" data-cam-idx="1"
-                class="cam-pill-btn rounded-xl px-2.5 py-2 bg-white/10 text-white hover:bg-white/20 text-[10.5px] font-bold text-center cursor-pointer transition-all">
+              <button type="button" data-cam-idx="1" class="cam-pill-btn rounded-xl px-2.5 py-2 bg-white/10 text-white hover:bg-white/20 text-[10.5px] font-bold text-center cursor-pointer transition-all">
                 Canva &amp; Figma
               </button>
-              <button type="button" data-cam-idx="2"
-                class="cam-pill-btn rounded-xl px-2.5 py-2 bg-white/10 text-white hover:bg-white/20 text-[10.5px] font-bold text-center cursor-pointer transition-all">
+              <button type="button" data-cam-idx="2" class="cam-pill-btn rounded-xl px-2.5 py-2 bg-white/10 text-white hover:bg-white/20 text-[10.5px] font-bold text-center cursor-pointer transition-all">
                 Meta Business Suite
               </button>
-              <button type="button" data-cam-idx="3"
-                class="cam-pill-btn rounded-xl px-2.5 py-2 bg-white/10 text-white hover:bg-white/20 text-[10.5px] font-bold text-center cursor-pointer transition-all">
+              <button type="button" data-cam-idx="3" class="cam-pill-btn rounded-xl px-2.5 py-2 bg-white/10 text-white hover:bg-white/20 text-[10.5px] font-bold text-center cursor-pointer transition-all">
                 Google Flow &amp; AI
               </button>
-              <button type="button" data-cam-idx="4"
-                class="cam-pill-btn rounded-xl px-2.5 py-2 bg-white/10 text-white hover:bg-white/20 text-[10.5px] font-bold text-center cursor-pointer transition-all">
+              <button type="button" data-cam-idx="4" class="cam-pill-btn rounded-xl px-2.5 py-2 bg-white/10 text-white hover:bg-white/20 text-[10.5px] font-bold text-center cursor-pointer transition-all">
                 Premiere &amp; Reels
               </button>
-              <button type="button" data-cam-idx="5"
-                class="cam-pill-btn rounded-xl px-2.5 py-2 bg-white/10 text-white hover:bg-white/20 text-[10.5px] font-bold text-center cursor-pointer transition-all">
+              <button type="button" data-cam-idx="5" class="cam-pill-btn rounded-xl px-2.5 py-2 bg-white/10 text-white hover:bg-white/20 text-[10.5px] font-bold text-center cursor-pointer transition-all">
                 Notion &amp; Analytics
               </button>
             </div>
@@ -848,14 +567,10 @@
 
           <!-- Right 4 Cols: Tactile Circular D-Pad Dial -->
           <div class="col-span-12 sm:col-span-4 flex flex-col items-center justify-center py-2">
-            <div
-              class="relative w-28 h-28 rounded-full bg-gradient-to-b from-[#45342B] to-[#231813] border-4 border-[#6B5346] shadow-2xl flex items-center justify-center">
-              <button id="cam-dial-prev" type="button" aria-label="Previous tool"
-                class="absolute left-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full hover:bg-white/10 text-latte text-xs font-bold cursor-pointer">&#9664;</button>
-              <button id="cam-dial-next" type="button" aria-label="Next tool"
-                class="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full hover:bg-white/10 text-latte text-xs font-bold cursor-pointer">&#9654;</button>
-              <button id="cam-dial-set" type="button"
-                class="w-12 h-12 rounded-full bg-cream text-espresso text-[9px] font-extrabold uppercase tracking-wider shadow-md hover:scale-105 transition-transform cursor-pointer">
+            <div class="relative w-28 h-28 rounded-full bg-gradient-to-b from-[#45342B] to-[#231813] border-4 border-[#6B5346] shadow-2xl flex items-center justify-center">
+              <button id="cam-dial-prev" type="button" aria-label="Previous tool" class="absolute left-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full hover:bg-white/10 text-latte text-xs font-bold cursor-pointer">&#9664;</button>
+              <button id="cam-dial-next" type="button" aria-label="Next tool" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full hover:bg-white/10 text-latte text-xs font-bold cursor-pointer">&#9654;</button>
+              <button id="cam-dial-set" type="button" class="w-12 h-12 rounded-full bg-cream text-espresso text-[9px] font-extrabold uppercase tracking-wider shadow-md hover:scale-105 transition-transform cursor-pointer">
                 SET
               </button>
             </div>
@@ -869,32 +584,36 @@
   <!-- =========================================================
        SLIDE 5 / 7: HANGING BOUTIQUE GARMENT RACK ("WE JUST DON'T POST.")
   ========================================================== -->
-  <section id="slide-4"
-    class="slide paper-grain bg-cream text-espresso flex flex-col items-center justify-center px-4 sm:px-8 py-12 overflow-hidden">
+  <section id="slide-4" class="slide paper-grain bg-cream text-espresso flex flex-col items-center justify-center px-4 sm:px-8 py-12 overflow-hidden">
     <div id="garment-rack-stage" class="relative z-20 w-full max-w-4xl flex flex-col items-center justify-center">
       <!-- Top Brushed Garment Rack Rod (#1F1510) — Clickable to Toggle Open/Close -->
-      <div id="rack-rod-toggle" role="button" tabindex="0" aria-label="Toggle hanging pillars"
-        class="w-full max-w-4xl flex items-center justify-between px-1 py-2 cursor-pointer group">
+      <div id="rack-rod-toggle" role="button" tabindex="0" aria-label="Toggle hanging pillars" class="relative w-full max-w-4xl flex items-center justify-between px-1 py-2 cursor-pointer group">
         <span class="w-3.5 h-3.5 rounded-full bg-espresso-dark shadow"></span>
         <div class="flex-1 h-[4px] bg-[#1F1510] shadow-sm rounded-full"></div>
         <span class="w-3.5 h-3.5 rounded-full bg-espresso-dark shadow"></span>
+
+        <!-- Cute Boutique Hang-Tag Dangling Directly from the Garment Rack Rod -->
+        <div class="pointer-events-none absolute top-1/2 right-7 sm:right-12 -translate-y-[3px] z-40 flex flex-col items-center cute-hanger-tag">
+          <span class="w-2.5 h-2.5 rounded-full border-[2px] border-[#1F1510] bg-cream"></span>
+          <div class="w-[1.5px] h-3.5 bg-mocha/80 -mt-0.5"></div>
+          <div class="px-2.5 py-1.5 rounded-xl bg-white text-espresso border border-espresso/20 shadow-md flex flex-col items-center text-center">
+            <span class="w-1.5 h-1.5 rounded-full bg-mocha mb-0.5"></span>
+            <span id="rack-tag-label" class="text-[7.5px] font-extrabold uppercase tracking-[0.16em] text-espresso leading-tight">CLICK ME<br /><span class="text-mocha">&#10022; PEEK</span></span>
+          </div>
+        </div>
       </div>
 
       <div class="relative w-full max-w-4xl min-h-[305px] sm:min-h-[340px] flex items-start justify-center">
         <!-- Single Central Wooden Hanger Holding "We just don't post." Anchor Card -->
-        <div id="anchor-post-card" role="button" tabindex="0" aria-label="Click hanger to fan out 6 growth pillars"
-          class="relative z-30 flex flex-col items-center cursor-pointer group transition-all duration-500">
+        <div id="anchor-post-card" role="button" tabindex="0" aria-label="Click hanger to fan out 6 growth pillars" class="relative z-30 flex flex-col items-center cursor-pointer group transition-all duration-500">
           <svg viewBox="0 0 140 52" class="w-28 sm:w-32 h-11 -mt-1" fill="none">
-            <path d="M70 12 C70 3, 81 2, 81 9 C81 15, 70 17, 70 23" stroke="#1F1510" stroke-width="3"
-              stroke-linecap="round" />
+            <path d="M70 12 C70 3, 81 2, 81 9 C81 15, 70 17, 70 23" stroke="#1F1510" stroke-width="3" stroke-linecap="round" />
             <path d="M70 21 L14 43 C9 45, 11 49, 17 49 L123 49 C129 49, 131 45, 126 43 Z" fill="#54382B" />
           </svg>
-          <div
-            class="w-[265px] sm:w-[310px] rounded-[1.75rem] bg-espresso text-white p-6 shadow-2xl border border-latte/25 text-center group-hover:scale-[1.03] transition-transform">
-            <span class="text-[9px] font-extrabold uppercase tracking-[0.25em] text-latte block mb-2">VANSHITA STUDIO
-              &bull; PHILOSOPHY</span>
+          <div class="w-[265px] sm:w-[310px] rounded-[1.75rem] bg-espresso text-white p-6 shadow-2xl border border-latte/25 text-center group-hover:scale-[1.03] transition-transform">
+            <span class="text-[9px] font-extrabold uppercase tracking-[0.25em] text-latte block mb-2">VANSHITA STUDIO &bull; PHILOSOPHY</span>
             <h2 class="font-extrabold tracking-[-0.04em] text-3xl sm:text-4xl leading-[1.04]">
-              We don't just post.
+              We just don't post.
             </h2>
             <p class="mt-2.5 text-xs text-latte/90 leading-relaxed">
               Every post is engineered around positioning, visual rhythm, and measurable conversion.
@@ -905,105 +624,51 @@
         <!-- 6 Fanned Hanging Wooden-Hanger Lookbook Cards -->
         <div class="absolute inset-x-0 top-0 z-20 w-full grid grid-cols-2 sm:grid-cols-3 gap-2.5 px-1 sm:px-2">
           <!-- 01 -->
-          <div class="hanging-tag-wrap opacity-0 scale-95 pointer-events-none flex flex-col items-center"
-            style="--hang-angle:-1.1deg;">
-            <svg viewBox="0 0 90 34" class="hanger-close-trigger w-14 h-6 -mt-0.5 cursor-pointer" fill="none">
-              <path d="M45 8 C45 2, 52 1, 52 6 C52 10, 45 11, 45 15" stroke="#1F1510" stroke-width="2.4"
-                stroke-linecap="round" />
-              <path d="M45 14 L8 28 C5 29, 6 32, 10 32 L80 32 C84 32, 85 29, 82 28 Z" fill="#54382B" />
-            </svg>
-            <div
-              class="w-full rounded-2xl p-3 bg-white text-espresso shadow-lg border border-espresso/15 min-h-[126px] flex flex-col justify-between">
-              <div><span class="font-serif italic text-base font-bold text-mocha">01</span>
-                <h3 class="font-extrabold text-xs mt-0.5">Brand &amp; Visual Audit</h3>
-              </div>
-              <p class="text-[9.5px] text-espresso/75 leading-snug">Bio conversion review, competitor mapping &amp; feed
-                gap diagnostics.</p>
+          <div class="hanging-tag-wrap opacity-0 scale-95 pointer-events-none flex flex-col items-center" style="--hang-angle:-1.1deg;">
+            <svg viewBox="0 0 90 34" class="hanger-close-trigger w-14 h-6 -mt-0.5 cursor-pointer" fill="none"><path d="M45 8 C45 2, 52 1, 52 6 C52 10, 45 11, 45 15" stroke="#1F1510" stroke-width="2.4" stroke-linecap="round"/><path d="M45 14 L8 28 C5 29, 6 32, 10 32 L80 32 C84 32, 85 29, 82 28 Z" fill="#54382B"/></svg>
+            <div class="w-full rounded-2xl p-3 bg-white text-espresso shadow-lg border border-espresso/15 min-h-[126px] flex flex-col justify-between">
+              <div><span class="font-serif italic text-base font-bold text-mocha">01</span><h3 class="font-extrabold text-xs mt-0.5">Brand &amp; Visual Audit</h3></div>
+              <p class="text-[9.5px] text-espresso/75 leading-snug">Bio conversion review, competitor mapping &amp; feed gap diagnostics.</p>
             </div>
           </div>
           <!-- 02 -->
-          <div class="hanging-tag-wrap opacity-0 scale-95 pointer-events-none flex flex-col items-center"
-            style="--hang-angle:1deg;">
-            <svg viewBox="0 0 90 34" class="hanger-close-trigger w-14 h-6 -mt-0.5 cursor-pointer" fill="none">
-              <path d="M45 8 C45 2, 52 1, 52 6 C52 10, 45 11, 45 15" stroke="#1F1510" stroke-width="2.4"
-                stroke-linecap="round" />
-              <path d="M45 14 L8 28 C5 29, 6 32, 10 32 L80 32 C84 32, 85 29, 82 28 Z" fill="#54382B" />
-            </svg>
-            <div
-              class="w-full rounded-2xl p-3 bg-white text-espresso shadow-lg border border-espresso/15 min-h-[126px] flex flex-col justify-between">
-              <div><span class="font-serif italic text-base font-bold text-mocha">02</span>
-                <h3 class="font-extrabold text-xs mt-0.5">Visual &amp; Grid Direction</h3>
-              </div>
-              <p class="text-[9.5px] text-espresso/75 leading-snug">Bespoke color grading, typography hierarchy &amp;
-                3-post grid harmony.</p>
+          <div class="hanging-tag-wrap opacity-0 scale-95 pointer-events-none flex flex-col items-center" style="--hang-angle:1deg;">
+            <svg viewBox="0 0 90 34" class="hanger-close-trigger w-14 h-6 -mt-0.5 cursor-pointer" fill="none"><path d="M45 8 C45 2, 52 1, 52 6 C52 10, 45 11, 45 15" stroke="#1F1510" stroke-width="2.4" stroke-linecap="round"/><path d="M45 14 L8 28 C5 29, 6 32, 10 32 L80 32 C84 32, 85 29, 82 28 Z" fill="#54382B"/></svg>
+            <div class="w-full rounded-2xl p-3 bg-white text-espresso shadow-lg border border-espresso/15 min-h-[126px] flex flex-col justify-between">
+              <div><span class="font-serif italic text-base font-bold text-mocha">02</span><h3 class="font-extrabold text-xs mt-0.5">Visual &amp; Grid Direction</h3></div>
+              <p class="text-[9.5px] text-espresso/75 leading-snug">Bespoke color grading, typography hierarchy &amp; 3-post grid harmony.</p>
             </div>
           </div>
           <!-- 03 -->
-          <div class="hanging-tag-wrap opacity-0 scale-95 pointer-events-none flex flex-col items-center"
-            style="--hang-angle:-0.9deg;">
-            <svg viewBox="0 0 90 34" class="hanger-close-trigger w-14 h-6 -mt-0.5 cursor-pointer" fill="none">
-              <path d="M45 8 C45 2, 52 1, 52 6 C52 10, 45 11, 45 15" stroke="#1F1510" stroke-width="2.4"
-                stroke-linecap="round" />
-              <path d="M45 14 L8 28 C5 29, 6 32, 10 32 L80 32 C84 32, 85 29, 82 28 Z" fill="#54382B" />
-            </svg>
-            <div
-              class="w-full rounded-2xl p-3 bg-white text-espresso shadow-lg border border-espresso/15 min-h-[126px] flex flex-col justify-between">
-              <div><span class="font-serif italic text-base font-bold text-mocha">03</span>
-                <h3 class="font-extrabold text-xs mt-0.5">15 &amp; 30-Day Content Plan</h3>
-              </div>
-              <p class="text-[9.5px] text-espresso/75 leading-snug">Structured editorial calendar balancing reach Reels
-                &amp; high-save carousels.</p>
+          <div class="hanging-tag-wrap opacity-0 scale-95 pointer-events-none flex flex-col items-center" style="--hang-angle:-0.9deg;">
+            <svg viewBox="0 0 90 34" class="hanger-close-trigger w-14 h-6 -mt-0.5 cursor-pointer" fill="none"><path d="M45 8 C45 2, 52 1, 52 6 C52 10, 45 11, 45 15" stroke="#1F1510" stroke-width="2.4" stroke-linecap="round"/><path d="M45 14 L8 28 C5 29, 6 32, 10 32 L80 32 C84 32, 85 29, 82 28 Z" fill="#54382B"/></svg>
+            <div class="w-full rounded-2xl p-3 bg-white text-espresso shadow-lg border border-espresso/15 min-h-[126px] flex flex-col justify-between">
+              <div><span class="font-serif italic text-base font-bold text-mocha">03</span><h3 class="font-extrabold text-xs mt-0.5">15 &amp; 30-Day Content Plan</h3></div>
+              <p class="text-[9.5px] text-espresso/75 leading-snug">Structured editorial calendar balancing reach Reels &amp; high-save carousels.</p>
             </div>
           </div>
           <!-- 04 -->
-          <div class="hanging-tag-wrap opacity-0 scale-95 pointer-events-none flex flex-col items-center"
-            style="--hang-angle:1.2deg;">
-            <svg viewBox="0 0 90 34" class="hanger-close-trigger w-14 h-6 -mt-0.5 cursor-pointer" fill="none">
-              <path d="M45 8 C45 2, 52 1, 52 6 C52 10, 45 11, 45 15" stroke="#1F1510" stroke-width="2.4"
-                stroke-linecap="round" />
-              <path d="M45 14 L8 28 C5 29, 6 32, 10 32 L80 32 C84 32, 85 29, 82 28 Z" fill="#54382B" />
-            </svg>
-            <div
-              class="w-full rounded-2xl p-3 bg-white text-espresso shadow-lg border border-espresso/15 min-h-[126px] flex flex-col justify-between">
-              <div><span class="font-serif italic text-base font-bold text-mocha">04</span>
-                <h3 class="font-extrabold text-xs mt-0.5">Shoot Prep &amp; Shot Lists</h3>
-              </div>
-              <p class="text-[9.5px] text-espresso/75 leading-snug">Frame-by-frame storyboards, moodboards, scripts
-                &amp; AI studio sets.</p>
+          <div class="hanging-tag-wrap opacity-0 scale-95 pointer-events-none flex flex-col items-center" style="--hang-angle:1.2deg;">
+            <svg viewBox="0 0 90 34" class="hanger-close-trigger w-14 h-6 -mt-0.5 cursor-pointer" fill="none"><path d="M45 8 C45 2, 52 1, 52 6 C52 10, 45 11, 45 15" stroke="#1F1510" stroke-width="2.4" stroke-linecap="round"/><path d="M45 14 L8 28 C5 29, 6 32, 10 32 L80 32 C84 32, 85 29, 82 28 Z" fill="#54382B"/></svg>
+            <div class="w-full rounded-2xl p-3 bg-white text-espresso shadow-lg border border-espresso/15 min-h-[126px] flex flex-col justify-between">
+              <div><span class="font-serif italic text-base font-bold text-mocha">04</span><h3 class="font-extrabold text-xs mt-0.5">Shoot Prep &amp; Shot Lists</h3></div>
+              <p class="text-[9.5px] text-espresso/75 leading-snug">Frame-by-frame storyboards, moodboards, scripts &amp; AI studio sets.</p>
             </div>
           </div>
           <!-- 05 -->
-          <div class="hanging-tag-wrap opacity-0 scale-95 pointer-events-none flex flex-col items-center"
-            style="--hang-angle:-1deg;">
-            <svg viewBox="0 0 90 34" class="hanger-close-trigger w-14 h-6 -mt-0.5 cursor-pointer" fill="none">
-              <path d="M45 8 C45 2, 52 1, 52 6 C52 10, 45 11, 45 15" stroke="#1F1510" stroke-width="2.4"
-                stroke-linecap="round" />
-              <path d="M45 14 L8 28 C5 29, 6 32, 10 32 L80 32 C84 32, 85 29, 82 28 Z" fill="#54382B" />
-            </svg>
-            <div
-              class="w-full rounded-2xl p-3 bg-white text-espresso shadow-lg border border-espresso/15 min-h-[126px] flex flex-col justify-between">
-              <div><span class="font-serif italic text-base font-bold text-mocha">05</span>
-                <h3 class="font-extrabold text-xs mt-0.5">Editing, Copy &amp; Curation</h3>
-              </div>
-              <p class="text-[9.5px] text-espresso/75 leading-snug">Beat-synced Reels, conversion hooks, SEO captions
-                &amp; scheduling.</p>
+          <div class="hanging-tag-wrap opacity-0 scale-95 pointer-events-none flex flex-col items-center" style="--hang-angle:-1deg;">
+            <svg viewBox="0 0 90 34" class="hanger-close-trigger w-14 h-6 -mt-0.5 cursor-pointer" fill="none"><path d="M45 8 C45 2, 52 1, 52 6 C52 10, 45 11, 45 15" stroke="#1F1510" stroke-width="2.4" stroke-linecap="round"/><path d="M45 14 L8 28 C5 29, 6 32, 10 32 L80 32 C84 32, 85 29, 82 28 Z" fill="#54382B"/></svg>
+            <div class="w-full rounded-2xl p-3 bg-white text-espresso shadow-lg border border-espresso/15 min-h-[126px] flex flex-col justify-between">
+              <div><span class="font-serif italic text-base font-bold text-mocha">05</span><h3 class="font-extrabold text-xs mt-0.5">Editing, Copy &amp; Curation</h3></div>
+              <p class="text-[9.5px] text-espresso/75 leading-snug">Beat-synced Reels, conversion hooks, SEO captions &amp; scheduling.</p>
             </div>
           </div>
           <!-- 06 -->
-          <div class="hanging-tag-wrap opacity-0 scale-95 pointer-events-none flex flex-col items-center"
-            style="--hang-angle:0.9deg;">
-            <svg viewBox="0 0 90 34" class="hanger-close-trigger w-14 h-6 -mt-0.5 cursor-pointer" fill="none">
-              <path d="M45 8 C45 2, 52 1, 52 6 C52 10, 45 11, 45 15" stroke="#1F1510" stroke-width="2.4"
-                stroke-linecap="round" />
-              <path d="M45 14 L8 28 C5 29, 6 32, 10 32 L80 32 C84 32, 85 29, 82 28 Z" fill="#54382B" />
-            </svg>
-            <div
-              class="w-full rounded-2xl p-3 bg-white text-espresso shadow-lg border border-espresso/15 min-h-[126px] flex flex-col justify-between">
-              <div><span class="font-serif italic text-base font-bold text-mocha">06</span>
-                <h3 class="font-extrabold text-xs mt-0.5">Monthly Analytics &amp; Pivot</h3>
-              </div>
-              <p class="text-[9.5px] text-espresso/75 leading-snug">Retention diagnostics, save-rate tracking &amp;
-                next-month scaling.</p>
+          <div class="hanging-tag-wrap opacity-0 scale-95 pointer-events-none flex flex-col items-center" style="--hang-angle:0.9deg;">
+            <svg viewBox="0 0 90 34" class="hanger-close-trigger w-14 h-6 -mt-0.5 cursor-pointer" fill="none"><path d="M45 8 C45 2, 52 1, 52 6 C52 10, 45 11, 45 15" stroke="#1F1510" stroke-width="2.4" stroke-linecap="round"/><path d="M45 14 L8 28 C5 29, 6 32, 10 32 L80 32 C84 32, 85 29, 82 28 Z" fill="#54382B"/></svg>
+            <div class="w-full rounded-2xl p-3 bg-white text-espresso shadow-lg border border-espresso/15 min-h-[126px] flex flex-col justify-between">
+              <div><span class="font-serif italic text-base font-bold text-mocha">06</span><h3 class="font-extrabold text-xs mt-0.5">Monthly Analytics &amp; Pivot</h3></div>
+              <p class="text-[9.5px] text-espresso/75 leading-snug">Retention diagnostics, save-rate tracking &amp; next-month scaling.</p>
             </div>
           </div>
         </div>
@@ -1014,8 +679,7 @@
   <!-- =========================================================
        SLIDE 6 / 7: "MY CONTENT & EXPERTISE" — 3D CIRCULAR PHOTOBOOTH CAROUSEL
   ========================================================== -->
-  <section id="slide-5"
-    class="slide paper-grain bg-espresso text-cream flex flex-col items-center justify-between py-12 sm:py-14 px-4 overflow-hidden">
+  <section id="slide-5" class="slide paper-grain bg-espresso text-cream flex flex-col items-center justify-between py-12 sm:py-14 px-4 overflow-hidden">
     <!-- Top Header -->
     <div class="relative z-20 text-center max-w-2xl mx-auto">
       <h2 class="font-extrabold tracking-[-0.04em] text-3xl sm:text-5xl text-white leading-none">
@@ -1027,50 +691,34 @@
     </div>
 
     <!-- Center 3D Circular Photobooth Ring Stage -->
-    <div id="photobooth-drag-zone"
-      class="photobooth-stage relative z-20 w-full flex-1 flex items-center justify-center cursor-grab active:cursor-grabbing my-2">
+    <div id="photobooth-drag-zone" class="photobooth-stage relative z-20 w-full flex-1 flex items-center justify-center cursor-grab active:cursor-grabbing my-2">
       <div id="photobooth-ring" class="photobooth-ring">
         <!-- 01 / Campaign Carousels -->
         <div data-pb-idx="0" class="photobooth-panel cursor-pointer">
-          <div
-            class="photobooth-panel-inner rounded-2xl bg-espresso-dark border border-latte/30 p-2 shadow-2xl flex flex-col justify-between">
+          <div class="photobooth-panel-inner rounded-2xl bg-espresso-dark border border-latte/30 p-2 shadow-2xl flex flex-col justify-between">
             <div class="relative flex-1 rounded-xl overflow-hidden bg-[#EFECE6] text-espresso">
               <div class="w-full h-full grid grid-cols-3 grid-rows-3 gap-[1.5px] bg-[#1F1510] p-[1.5px] text-center">
-                <div
-                  class="bg-[#E8D5E8] flex items-center justify-center p-0.5 text-[5px] font-extrabold text-[#5A2D5C]">
-                  CLIENT TESTIMONIAL</div>
-                <div class="bg-[#F5F2EC] flex items-center justify-center p-0.5 text-[5px] font-bold">4 Reasons Why You
-                  Need A SMM</div>
-                <div class="bg-[#DCD6CE] flex items-center justify-center p-0.5 text-[5px] font-bold">POV: Social Media
-                  Mgr</div>
-                <div class="bg-[#F3ECE4] flex items-center justify-center p-0.5 text-[6px] font-extrabold text-mocha">
-                  rhode vs Fenty</div>
-                <div class="bg-[#5B2C38] flex items-center justify-center p-0.5 text-[6px] font-extrabold text-white">
-                  READY TO GROW</div>
-                <div class="bg-[#8A7D76] flex items-center justify-center p-0.5 text-[5px] font-bold text-white">
-                  Strategy &amp; ROI</div>
-                <div class="bg-[#EFECE7] flex items-center justify-center p-0.5 text-[5.5px] font-serif font-bold">5
-                  Mistakes Hurting Growth</div>
-                <div class="bg-[#3E3937] flex items-center justify-center p-0.5 text-[6px] text-latte">&#9654; Reel
-                </div>
-                <div class="bg-[#EAE5DC] flex items-center justify-center p-0.5 text-[5px] font-serif font-bold">Next
-                  Level Brand</div>
+                <div class="bg-[#E8D5E8] flex items-center justify-center p-0.5 text-[5px] font-extrabold text-[#5A2D5C]">CLIENT TESTIMONIAL</div>
+                <div class="bg-[#F5F2EC] flex items-center justify-center p-0.5 text-[5px] font-bold">4 Reasons Why You Need A SMM</div>
+                <div class="bg-[#DCD6CE] flex items-center justify-center p-0.5 text-[5px] font-bold">POV: Social Media Mgr</div>
+                <div class="bg-[#F3ECE4] flex items-center justify-center p-0.5 text-[6px] font-extrabold text-mocha">rhode vs Fenty</div>
+                <div class="bg-[#5B2C38] flex items-center justify-center p-0.5 text-[6px] font-extrabold text-white">READY TO GROW</div>
+                <div class="bg-[#8A7D76] flex items-center justify-center p-0.5 text-[5px] font-bold text-white">Strategy &amp; ROI</div>
+                <div class="bg-[#EFECE7] flex items-center justify-center p-0.5 text-[5.5px] font-serif font-bold">5 Mistakes Hurting Growth</div>
+                <div class="bg-[#3E3937] flex items-center justify-center p-0.5 text-[6px] text-latte">&#9654; Reel</div>
+                <div class="bg-[#EAE5DC] flex items-center justify-center p-0.5 text-[5px] font-serif font-bold">Next Level Brand</div>
               </div>
-              <img id="pb-img-0" src="booth-01-carousels.jpg" alt="Campaign Carousels"
-                class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
+              <img id="pb-img-0" src="booth-01-carousels.jpg" alt="Campaign Carousels" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
             </div>
           </div>
         </div>
 
         <!-- 02 / Best Seller Lookbook Reel (Hover Auto-Play) -->
         <div data-pb-idx="1" data-pb-reel="1" class="photobooth-panel cursor-pointer">
-          <div
-            class="photobooth-panel-inner rounded-2xl bg-cream text-espresso border border-latte/40 p-2 shadow-2xl flex flex-col justify-between">
+          <div class="photobooth-panel-inner rounded-2xl bg-cream text-espresso border border-latte/40 p-2 shadow-2xl flex flex-col justify-between">
             <div class="relative flex-1 rounded-xl overflow-hidden bg-[#D5CEC4]">
-              <div
-                class="w-full h-full p-2 flex flex-col justify-between bg-gradient-to-br from-[#DED6CC] to-[#B5A99B]">
-                <div
-                  class="flex-1 rounded-lg bg-[#9E8875] p-1.5 flex flex-col justify-center items-center text-white text-center">
+              <div class="w-full h-full p-2 flex flex-col justify-between bg-gradient-to-br from-[#DED6CC] to-[#B5A99B]">
+                <div class="flex-1 rounded-lg bg-[#9E8875] p-1.5 flex flex-col justify-center items-center text-white text-center">
                   <span class="text-[6px] uppercase tracking-widest">NEW DROP</span>
                   <span class="font-serif italic text-xs font-bold mt-0.5">Tailored Co-Ord</span>
                 </div>
@@ -1080,51 +728,37 @@
                 </div>
               </div>
               <canvas id="pb-canvas-1" class="hidden absolute inset-0 w-full h-full object-cover z-10"></canvas>
-              <video id="pb-video-1" src="booth-02-lookbook-reel.mp4#t=0.1" muted loop playsinline preload="auto"
-                onloadeddata="this.classList.remove('hidden')" onerror="this.classList.add('hidden')"
-                class="hidden absolute inset-0 w-full h-full object-cover z-10"></video>
-              <span
-                class="pb-reel-badge absolute top-1.5 right-1.5 z-20 px-1.5 py-0.5 rounded bg-black/65 text-white text-[7px] font-bold">9:16
-                REEL</span>
+              <video id="pb-video-1" src="booth-02-lookbook-reel.mp4#t=0.1" muted loop playsinline preload="auto" onloadeddata="this.classList.remove('hidden')" onerror="this.classList.add('hidden')" class="hidden absolute inset-0 w-full h-full object-cover z-10"></video>
+              <span class="pb-reel-badge absolute top-1.5 right-1.5 z-20 px-1.5 py-0.5 rounded bg-black/65 text-white text-[7px] font-bold">9:16 REEL</span>
             </div>
           </div>
         </div>
 
         <!-- 03 / 3x3 Puzzle Grid -->
         <div data-pb-idx="2" class="photobooth-panel cursor-pointer">
-          <div
-            class="photobooth-panel-inner rounded-2xl bg-espresso-dark border border-latte/30 p-2 shadow-2xl flex flex-col justify-between">
+          <div class="photobooth-panel-inner rounded-2xl bg-espresso-dark border border-latte/30 p-2 shadow-2xl flex flex-col justify-between">
             <div class="relative flex-1 rounded-xl overflow-hidden bg-[#262335]">
               <div class="w-full h-full grid grid-cols-3 grid-rows-3 gap-[1.5px] bg-[#181622] p-[1.5px] text-center">
-                <div class="bg-[#EDEBE7] flex items-center justify-center"><span
-                    class="w-4 h-4 rounded-full bg-[#682633]"></span></div>
-                <div class="bg-[#2B2A3A] flex items-center justify-center text-[5px] font-serif italic text-[#E3C687]">
-                  Fa-bi-ayyi</div>
-                <div class="bg-[#EDEBE7] flex items-center justify-center"><span
-                    class="w-4 h-4 rounded-full bg-[#C9A14A]"></span></div>
+                <div class="bg-[#EDEBE7] flex items-center justify-center"><span class="w-4 h-4 rounded-full bg-[#682633]"></span></div>
+                <div class="bg-[#2B2A3A] flex items-center justify-center text-[5px] font-serif italic text-[#E3C687]">Fa-bi-ayyi</div>
+                <div class="bg-[#EDEBE7] flex items-center justify-center"><span class="w-4 h-4 rounded-full bg-[#C9A14A]"></span></div>
                 <div class="bg-[#E5E2DC]"></div>
-                <div class="bg-[#EAE7E1] flex items-center justify-center"><span
-                    class="w-4 h-4 rounded-full bg-[#242D4A]"></span></div>
+                <div class="bg-[#EAE7E1] flex items-center justify-center"><span class="w-4 h-4 rounded-full bg-[#242D4A]"></span></div>
                 <div class="bg-[#E5E2DC]"></div>
                 <div class="bg-[#ECE9E3] flex items-center justify-center text-[7px] text-[#682633]">&#10022;</div>
-                <div class="bg-[#2B2A3A] flex items-center justify-center text-[5px] font-serif italic text-[#E3C687]">
-                  Words of faith</div>
-                <div class="bg-[#232B45] flex items-center justify-center text-[5px] font-serif text-[#E3C687]">Beyond
-                </div>
+                <div class="bg-[#2B2A3A] flex items-center justify-center text-[5px] font-serif italic text-[#E3C687]">Words of faith</div>
+                <div class="bg-[#232B45] flex items-center justify-center text-[5px] font-serif text-[#E3C687]">Beyond</div>
               </div>
-              <img id="pb-img-2" src="booth-03-puzzle-grid.jpg" alt="3x3 Puzzle Grid"
-                class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
+              <img id="pb-img-2" src="booth-03-puzzle-grid.jpg" alt="3x3 Puzzle Grid" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
             </div>
           </div>
         </div>
 
         <!-- 04 / Cafe & Lifestyle Reel (Hover Auto-Play) -->
         <div data-pb-idx="3" data-pb-reel="3" class="photobooth-panel cursor-pointer">
-          <div
-            class="photobooth-panel-inner rounded-2xl bg-latte text-espresso border border-white/30 p-2 shadow-2xl flex flex-col justify-between">
+          <div class="photobooth-panel-inner rounded-2xl bg-latte text-espresso border border-white/30 p-2 shadow-2xl flex flex-col justify-between">
             <div class="relative flex-1 rounded-xl overflow-hidden bg-[#D8CBB8]">
-              <div
-                class="w-full h-full p-2 flex flex-col items-center justify-center bg-gradient-to-b from-[#EDE6DC] to-[#8C7762]">
+              <div class="w-full h-full p-2 flex flex-col items-center justify-center bg-gradient-to-b from-[#EDE6DC] to-[#8C7762]">
                 <div class="w-12 rounded bg-white p-1 shadow-lg -rotate-6 flex flex-col gap-0.5">
                   <div class="h-5 bg-[#2E2A27]"></div>
                   <div class="h-5 bg-[#46403C]"></div>
@@ -1132,42 +766,31 @@
                 </div>
               </div>
               <canvas id="pb-canvas-3" class="hidden absolute inset-0 w-full h-full object-cover z-10"></canvas>
-              <video id="pb-video-3" src="booth-04-cafe-reel.mp4#t=0.1" muted loop playsinline preload="auto"
-                onloadeddata="this.classList.remove('hidden')" onerror="this.classList.add('hidden')"
-                class="hidden absolute inset-0 w-full h-full object-cover z-10"></video>
-              <span
-                class="pb-reel-badge absolute top-1.5 right-1.5 z-20 px-1.5 py-0.5 rounded bg-black/65 text-white text-[7px] font-bold">9:16
-                REEL</span>
+              <video id="pb-video-3" src="booth-04-cafe-reel.mp4#t=0.1" muted loop playsinline preload="auto" onloadeddata="this.classList.remove('hidden')" onerror="this.classList.add('hidden')" class="hidden absolute inset-0 w-full h-full object-cover z-10"></video>
+              <span class="pb-reel-badge absolute top-1.5 right-1.5 z-20 px-1.5 py-0.5 rounded bg-black/65 text-white text-[7px] font-bold">9:16 REEL</span>
             </div>
           </div>
         </div>
 
         <!-- 05 / Campaign Posters -->
         <div data-pb-idx="4" class="photobooth-panel cursor-pointer">
-          <div
-            class="photobooth-panel-inner rounded-2xl bg-espresso-dark border border-latte/30 p-2 shadow-2xl flex flex-col justify-between">
-            <div
-              class="relative flex-1 rounded-xl overflow-hidden bg-gradient-to-br from-[#F3EAE0] to-[#D4B89E] text-espresso p-3 flex flex-col justify-between text-center">
+          <div class="photobooth-panel-inner rounded-2xl bg-espresso-dark border border-latte/30 p-2 shadow-2xl flex flex-col justify-between">
+            <div class="relative flex-1 rounded-xl overflow-hidden bg-gradient-to-br from-[#F3EAE0] to-[#D4B89E] text-espresso p-3 flex flex-col justify-between text-center">
               <span class="text-[6.5px] font-extrabold uppercase tracking-[0.2em] text-mocha">COLLECTION LAUNCH</span>
               <div class="my-auto">
                 <span class="font-serif italic text-lg font-bold block leading-tight">Editorial Lookbook</span>
                 <span class="text-[7.5px] font-semibold text-espresso/80 block mt-0.5">Campaign Visual Direction</span>
               </div>
-              <span
-                class="px-2 py-0.5 rounded-full bg-espresso text-white text-[6.5px] font-bold uppercase tracking-widest mx-auto">Campaign
-                Poster</span>
-              <img id="pb-img-4" src="booth-05-launch-poster.jpg" alt="Launch & Campaign Posters"
-                class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
+              <span class="px-2 py-0.5 rounded-full bg-espresso text-white text-[6.5px] font-bold uppercase tracking-widest mx-auto">Campaign Poster</span>
+              <img id="pb-img-4" src="booth-05-launch-poster.jpg" alt="Launch & Campaign Posters" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
             </div>
           </div>
         </div>
 
         <!-- 06 / Brand Identity & Wordmarks -->
         <div data-pb-idx="5" class="photobooth-panel cursor-pointer">
-          <div
-            class="photobooth-panel-inner rounded-2xl bg-cream text-espresso border border-latte/40 p-2 shadow-2xl flex flex-col justify-between">
-            <div
-              class="relative flex-1 rounded-xl overflow-hidden bg-[#241711] text-cream p-3 flex flex-col justify-between text-center">
+          <div class="photobooth-panel-inner rounded-2xl bg-cream text-espresso border border-latte/40 p-2 shadow-2xl flex flex-col justify-between">
+            <div class="relative flex-1 rounded-xl overflow-hidden bg-[#241711] text-cream p-3 flex flex-col justify-between text-center">
               <span class="text-[6.5px] font-extrabold uppercase tracking-[0.22em] text-latte">VISUAL SYSTEM</span>
               <div class="my-auto">
                 <span class="font-serif italic text-2xl font-semibold tracking-tight text-white block">atelier</span>
@@ -1178,8 +801,7 @@
                 <span class="w-3 h-3 rounded-full bg-[#D7C4B5]"></span>
                 <span class="w-3 h-3 rounded-full bg-[#6F4E37]"></span>
               </div>
-              <img id="pb-img-5" src="booth-06-brand-identity.jpg" alt="Brand Identity & Wordmarks"
-                class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
+              <img id="pb-img-5" src="booth-06-brand-identity.jpg" alt="Brand Identity & Wordmarks" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
             </div>
           </div>
         </div>
@@ -1189,12 +811,8 @@
     <!-- Bottom Orbit Controls -->
     <div class="relative z-20 w-full max-w-xl mx-auto flex flex-col items-center gap-2">
       <div class="flex items-center gap-2.5">
-        <button id="pb-prev-btn" type="button"
-          class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold border border-white/15 cursor-pointer">&larr;
-          Orbit</button>
-        <button id="pb-next-btn" type="button"
-          class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold border border-white/15 cursor-pointer">Orbit
-          &rarr;</button>
+        <button id="pb-prev-btn" type="button" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold border border-white/15 cursor-pointer">&larr; Orbit</button>
+        <button id="pb-next-btn" type="button" class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold border border-white/15 cursor-pointer">Orbit &rarr;</button>
       </div>
     </div>
   </section>
@@ -1202,8 +820,7 @@
   <!-- =========================================================
        SLIDE 7 / 7: LET'S CREATE TOGETHER / CONTACT US
   ========================================================== -->
-  <section id="slide-6"
-    class="slide paper-grain bg-cream text-espresso flex flex-col items-center justify-center px-4 sm:px-8 py-12 overflow-hidden">
+  <section id="slide-6" class="slide paper-grain bg-cream text-espresso flex flex-col items-center justify-center px-4 sm:px-8 py-12 overflow-hidden">
     <div class="relative z-10 w-full max-w-4xl mx-auto text-center">
       <h2 class="font-extrabold tracking-[-0.04em] text-4xl sm:text-6xl text-espresso leading-none">
         Let’s Create Together
@@ -1212,26 +829,21 @@
         reach out directly to Vanshita Varma
       </span>
 
-      <div
-        class="mt-7 rounded-[2rem] bg-espresso text-white p-6 sm:p-9 shadow-2xl border border-latte/20 max-w-2xl mx-auto">
+      <div class="mt-7 rounded-[2rem] bg-espresso text-white p-6 sm:p-9 shadow-2xl border border-latte/20 max-w-2xl mx-auto">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
           <!-- Phone Card -->
           <div class="rounded-2xl bg-espresso-dark/85 border border-latte/20 p-4 flex flex-col justify-between">
             <div>
-              <span class="text-[9px] font-extrabold uppercase tracking-[0.22em] text-latte block">Phone /
-                WhatsApp</span>
-              <a href="tel:+919699860922"
-                class="mt-1 inline-block font-serif italic text-xl sm:text-2xl font-bold text-white hover:text-latte">
+              <span class="text-[9px] font-extrabold uppercase tracking-[0.22em] text-latte block">Phone / WhatsApp</span>
+              <a href="tel:+919699860922" class="mt-1 inline-block font-serif italic text-xl sm:text-2xl font-bold text-white hover:text-latte">
                 +91 96998 60922
               </a>
             </div>
             <div class="mt-4 flex items-center gap-2">
-              <a href="https://wa.me/919699860922" target="_blank" rel="noopener noreferrer"
-                class="px-3.5 py-1.5 rounded-full bg-cream text-espresso text-[10.5px] font-bold hover:bg-latte transition-colors">
+              <a href="https://wa.me/919699860922" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-cream text-espresso text-[10.5px] font-bold hover:bg-latte transition-colors">
                 WhatsApp &#8599;
               </a>
-              <button type="button" data-copy-text="+91 96998 60922"
-                class="copy-contact-btn px-3 py-1.5 rounded-full bg-white/10 text-white text-[10.5px] font-semibold border border-white/15 hover:bg-white/20 cursor-pointer">
+              <button type="button" data-copy-text="+91 96998 60922" class="copy-contact-btn px-3 py-1.5 rounded-full bg-white/10 text-white text-[10.5px] font-semibold border border-white/15 hover:bg-white/20 cursor-pointer">
                 Copy
               </button>
             </div>
@@ -1241,18 +853,15 @@
           <div class="rounded-2xl bg-espresso-dark/85 border border-latte/20 p-4 flex flex-col justify-between">
             <div>
               <span class="text-[9px] font-extrabold uppercase tracking-[0.22em] text-latte block">Direct Email</span>
-              <a href="mailto:vanshitavarma4@gmail.com"
-                class="mt-1 inline-block font-serif italic text-lg sm:text-xl font-bold text-white hover:text-latte break-all">
-                vanshitavarma4@gmail.com
+              <a href="mailto:vanchitavarma4@gmail.com" class="mt-1 inline-block font-serif italic text-lg sm:text-xl font-bold text-white hover:text-latte break-all">
+                vanchitavarma4@gmail.com
               </a>
             </div>
             <div class="mt-4 flex items-center gap-2">
-              <a href="mailto:vanshitavarma4@gmail.com"
-                class="px-3.5 py-1.5 rounded-full bg-cream text-espresso text-[10.5px] font-bold hover:bg-latte transition-colors">
+              <a href="mailto:vanchitavarma4@gmail.com" class="px-3.5 py-1.5 rounded-full bg-cream text-espresso text-[10.5px] font-bold hover:bg-latte transition-colors">
                 Email &#8599;
               </a>
-              <button type="button" data-copy-text="vanshitavarma4@gmail.com"
-                class="copy-contact-btn px-3 py-1.5 rounded-full bg-white/10 text-white text-[10.5px] font-semibold border border-white/15 hover:bg-white/20 cursor-pointer">
+              <button type="button" data-copy-text="vanchitavarma4@gmail.com" class="copy-contact-btn px-3 py-1.5 rounded-full bg-white/10 text-white text-[10.5px] font-semibold border border-white/15 hover:bg-white/20 cursor-pointer">
                 Copy
               </button>
             </div>
@@ -1261,8 +870,7 @@
 
         <div class="mt-6 pt-4 border-t border-latte/15 flex flex-col sm:flex-row items-center justify-between gap-3">
           <span class="text-xs text-latte/85">Mumbai, India &bull; Working Worldwide</span>
-          <button id="back-to-start-btn" type="button"
-            class="px-4 py-1.5 rounded-full bg-cream text-espresso text-xs font-extrabold tracking-wide hover:bg-latte transition-colors cursor-pointer">
+          <button id="back-to-start-btn" type="button" class="px-4 py-1.5 rounded-full bg-cream text-espresso text-xs font-extrabold tracking-wide hover:bg-latte transition-colors cursor-pointer">
             Back to Start &#8634;
           </button>
         </div>
@@ -1273,22 +881,16 @@
   <!-- =========================================================
        UNIVERSAL LIGHTBOX MODAL (Slide 3 Grids & Slide 6 Photobooth)
   ========================================================== -->
-  <div id="lightbox-modal"
-    class="fixed inset-0 z-50 bg-espresso-dark/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div
-      class="relative w-full max-w-[430px] rounded-[2rem] bg-cream text-espresso p-5 shadow-2xl border border-latte/40">
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-espresso-dark/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="relative w-full max-w-[430px] rounded-[2rem] bg-cream text-espresso p-5 shadow-2xl border border-latte/40">
       <div class="flex items-center justify-between pb-3 border-b border-espresso/12">
         <div>
-          <span id="lb-tag" class="text-[9px] font-extrabold uppercase tracking-[0.22em] text-mocha block">Showcase
-            Preview</span>
+          <span id="lb-tag" class="text-[9px] font-extrabold uppercase tracking-[0.22em] text-mocha block">Showcase Preview</span>
           <h3 id="lb-title" class="font-serif italic text-xl font-bold text-espresso leading-tight">Curated Grid</h3>
         </div>
-        <button id="lb-close-btn" type="button" aria-label="Close modal"
-          class="w-8 h-8 rounded-full bg-espresso text-white flex items-center justify-center text-xs font-bold hover:bg-mocha cursor-pointer">&#10005;</button>
+        <button id="lb-close-btn" type="button" aria-label="Close modal" class="w-8 h-8 rounded-full bg-espresso text-white flex items-center justify-center text-xs font-bold hover:bg-mocha cursor-pointer">&#10005;</button>
       </div>
-      <div id="lb-media-box"
-        class="mt-3.5 w-full aspect-[4/5] rounded-2xl overflow-hidden bg-espresso-dark flex items-center justify-center border border-espresso/10">
-      </div>
+      <div id="lb-media-box" class="mt-3.5 w-full aspect-[4/5] rounded-2xl overflow-hidden bg-espresso-dark flex items-center justify-center border border-espresso/10"></div>
       <p id="lb-caption" class="mt-3 text-xs text-espresso/85 leading-snug"></p>
     </div>
   </div>
@@ -1350,7 +952,7 @@
         }
       });
 
-      // Slide 1 Mouse Parallax + Scroll / Swipe Transition to Slide 2
+      // Slide 1 Mouse Parallax
       const slide0 = document.getElementById('slide-0');
       const parallaxWrap = document.getElementById('s1-parallax-wrap');
       let wheelLock = false;
@@ -1364,17 +966,33 @@
       slide0.addEventListener('mouseleave', () => {
         parallaxWrap.style.transform = 'translate3d(0, 0, 0)';
       });
-      slide0.addEventListener('wheel', (e) => {
-        if (wheelLock || e.deltaY <= 25) return;
+
+      // Global Wheel & Vertical Touch-Swipe Navigation Across All Slides
+      window.addEventListener('wheel', (e) => {
+        if (document.getElementById('lightbox-modal').classList.contains('is-open')) return;
+        if (wheelLock || Math.abs(e.deltaY) < 28) return;
         wheelLock = true;
-        goToSlide(1);
-        setTimeout(() => { wheelLock = false; }, 900);
+        if (e.deltaY > 0) {
+          goToSlide(currentSlide + 1);
+        } else if (currentSlide > 0) {
+          goToSlide(currentSlide - 1);
+        }
+        setTimeout(() => { wheelLock = false; }, 850);
       }, { passive: true });
-      slide0.addEventListener('touchstart', (e) => {
+
+      window.addEventListener('touchstart', (e) => {
         touchStartY = e.touches[0].clientY;
       }, { passive: true });
-      slide0.addEventListener('touchend', (e) => {
-        if (touchStartY - e.changedTouches[0].clientY > 45) goToSlide(1);
+
+      window.addEventListener('touchend', (e) => {
+        if (document.getElementById('lightbox-modal').classList.contains('is-open')) return;
+        const deltaY = touchStartY - e.changedTouches[0].clientY;
+        if (Math.abs(deltaY) < 48) return;
+        if (deltaY > 0) {
+          goToSlide(currentSlide + 1);
+        } else if (currentSlide > 0) {
+          goToSlide(currentSlide - 1);
+        }
       }, { passive: true });
 
       // ---------------------------------------------------------
@@ -1619,6 +1237,12 @@
         isBagOpen = !isBagOpen;
         bagStage.classList.toggle('bag-unpacked', isBagOpen);
         slide1.classList.toggle('is-bag-open', isBagOpen);
+        const bagTagLabel = document.getElementById('bag-tag-label');
+        if (bagTagLabel) {
+          bagTagLabel.innerHTML = isBagOpen
+            ? 'TAP ME<br /><span class="text-mocha">&#10022; CLOSE</span>'
+            : 'TAP ME<br /><span class="text-mocha">&#10022; OPEN</span>';
+        }
         bagFrontCanvas.classList.remove('bag-bounce');
         void bagFrontCanvas.offsetWidth;
         bagFrontCanvas.classList.add('bag-bounce');
@@ -1854,6 +1478,12 @@
       function setGarmentRackOpen(openState) {
         isRackOpen = openState;
         rackStage.classList.toggle('is-fanned', isRackOpen);
+        const rackTagLabel = document.getElementById('rack-tag-label');
+        if (rackTagLabel) {
+          rackTagLabel.innerHTML = isRackOpen
+            ? 'CLICK ME<br /><span class="text-mocha">&#10022; CLOSE</span>'
+            : 'CLICK ME<br /><span class="text-mocha">&#10022; PEEK</span>';
+        }
         anchorPostCard.classList.toggle('opacity-0', isRackOpen);
         anchorPostCard.classList.toggle('scale-90', isRackOpen);
         anchorPostCard.classList.toggle('pointer-events-none', isRackOpen);
@@ -1916,7 +1546,7 @@
           const vid = document.getElementById(`pb-video-${idx}`);
           if (vid) {
             vid.pause();
-            try { vid.currentTime = 0.1; } catch (_) { }
+            try { vid.currentTime = 0.1; } catch (_) {}
           }
         });
       }
@@ -1930,7 +1560,7 @@
           if (reelIdx) {
             const vid = document.getElementById(`pb-video-${reelIdx}`);
             if (vid && !vid.classList.contains('hidden')) {
-              vid.play().catch(() => { });
+              vid.play().catch(() => {});
             }
           }
         });
@@ -1941,7 +1571,7 @@
             const vid = document.getElementById(`pb-video-${reelIdx}`);
             if (vid) {
               vid.pause();
-              try { vid.currentTime = 0.1; } catch (_) { }
+              try { vid.currentTime = 0.1; } catch (_) {}
             }
           }
         });
@@ -2027,5 +1657,4 @@
     });
   </script>
 </body>
-
 </html>
